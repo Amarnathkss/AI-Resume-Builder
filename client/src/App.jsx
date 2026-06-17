@@ -14,7 +14,7 @@ import {Toaster} from 'react-hot-toast'
 const App = () => {
 
   const dispatch = useDispatch()
-  const getUserData = async (params) => {
+  const getUserData = async () => {
     const token = localStorage.getItem('token')
 
     try {

@@ -1,9 +1,17 @@
 import jwt from "jsonwebtoken"
 
 const protect = async (req, res, next) => {
-    const token = req.headers.authorization
+    // Supports both:
+    //   Authorization: <token>
+    //   Authorization: Bearer <token>
+    let token = req.headers.authorization
+
     if (!token) {
         return res.status(401).json({ message: "Unauthorized" })
+    }
+
+    if (token.startsWith("Bearer ")) {
+        token = token.slice("Bearer ".length)
     }
 
     try {
