@@ -1,6 +1,5 @@
 import User from "../models/User.js"
 import bcrypt from "bcrypt"
-import { response } from "express"
 import jwt from "jsonwebtoken"
 import Resume from "../models/Resume.js"
 

@@ -17,7 +17,6 @@ const Preview = () => {
   const loadResume = async () => {
     try {
       const { data } = await api.get('/api/resumes/public/' + resumeId)
-      console.log(data)
       setResumeData(data.resume)
     } catch (error) {
       console.log(error.message)

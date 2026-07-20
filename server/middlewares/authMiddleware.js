@@ -1,9 +1,6 @@
 import jwt from "jsonwebtoken"
 
 const protect = async (req, res, next) => {
-    // Supports both:
-    //   Authorization: <token>
-    //   Authorization: Bearer <token>
     let token = req.headers.authorization
 
     if (!token) {
